@@ -1,8 +1,10 @@
+#include "utils/helpers.h"
 #include <filesystem>
 #include <fstream>
 #include <functional>
 #include <iostream>
 #include <string>
+#include <unordered_set>
 #include <vector>
 using namespace std;
 
@@ -36,9 +38,13 @@ public:
       return 1;
     }
     if (!fs::exists(folder_name + "staging")) {
+      unordered_set<string> default_ignore_files = {"./.git", "./.gitlet"};
+      cout << "Untracked files:" << endl;
       for (auto itr : fs::directory_iterator("./")) {
         string itr_path = itr.path();
-        cout << itr.path() << endl;
+        itr_path = trim(itr_path, "\"");
+        if (default_ignore_files.find(itr_path) == default_ignore_files.end())
+          cout << "\033[31m" << "\t" << itr_path << "\033[0m" << std::endl;
       }
       return 0;
     } else {
@@ -65,7 +71,8 @@ public:
         head.close();
       }
 
-      cout << "Initialized empty gitlet repository" << endl;
+      cout << "Initialized empty gitlet repository : "
+           << fs::current_path().filename() << endl;
       return 0;
     }
   }
