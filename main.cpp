@@ -8,7 +8,7 @@ using namespace std;
 
 // globals
 namespace fs = filesystem;
-const string folder_name = ".gitwork";
+const string folder_name = ".gitlet";
 
 // function <return_type(arg1, arg2)> name
 using func = function<int(vector<string>)>;
@@ -31,7 +31,7 @@ public:
   int show_status() {
     if (!fs::exists(folder_name)) {
       cerr << "\033[31m"
-           << "Fatal: This is not a gitwork repository"
+           << "Fatal: This is not a gitlet repository"
            << "\033[0m" << std::endl;
       return 1;
     }
@@ -50,7 +50,7 @@ public:
   int init_git_repo() {
     if (fs::exists(folder_name) && fs::is_directory(folder_name)) {
       cerr << "\033[33m"
-           << "Seems like this is already a gitwork directory"
+           << "Seems like this is already a gitlet directory"
            << "\033[0m" << std::endl;
       return 1;
     } else {
@@ -65,7 +65,7 @@ public:
         head.close();
       }
 
-      cout << "Initialized empty gitwork repository" << endl;
+      cout << "Initialized empty gitlet repository" << endl;
       return 0;
     }
   }
