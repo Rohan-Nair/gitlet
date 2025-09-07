@@ -6,7 +6,9 @@
 #include <vector>
 using namespace std;
 
+// globals
 namespace fs = filesystem;
+const string folder_name = ".gitwork";
 
 // function <return_type(arg1, arg2)> name
 using func = function<int(vector<string>)>;
@@ -26,10 +28,30 @@ public:
     helpfile.close();
   }
 
+  int show_status() {
+    if (!fs::exists(folder_name)) {
+      cerr << "\033[31m"
+           << "Fatal: This is not a gitwork repository"
+           << "\033[0m" << std::endl;
+      return 1;
+    }
+    if (!fs::exists(folder_name + "staging")) {
+      for (auto itr : fs::directory_iterator("./")) {
+        string itr_path = itr.path();
+        cout << itr.path() << endl;
+      }
+      return 0;
+    } else {
+      cout << "TO BE IMPLEMENTED" << endl;
+      return 0;
+    }
+  }
+
   int init_git_repo() {
-    string folder_name = ".gitwork";
     if (fs::exists(folder_name) && fs::is_directory(folder_name)) {
-      cerr << "Seems like this is already a gitwork directory" << endl;
+      cerr << "\033[33m"
+           << "Seems like this is already a gitwork directory"
+           << "\033[0m" << std::endl;
       return 1;
     } else {
       fs::create_directory(folder_name);
