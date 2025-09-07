@@ -1,0 +1,6 @@
+Welcome to Git
+
+-- These are the list of commands currently implemented
+
+- init 
+  - initializes a git directory
